@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Wisata Bengkulu — Permata di Barat Sumatera</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <!-- GSAP CDN -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+  <script src="script.js" defer></script>
+</head>
+<body>
+
+<!-- ════════════════════════════════════════
+     NAVBAR
+     ════════════════════════════════════════ -->
+<nav class="navbar">
+  <div class="container">
+    <a href="index.html" class="nav-brand">
+      <span class="nav-brand-main">Wisata Bengkulu</span>
+      <span class="nav-brand-sub">Sistem Informasi Pariwisata</span>
+    </a>
+
+    <div class="nav-links">
+      <a href="index.html" class="active">Beranda</a>
+      <a href="events.html">Agenda</a>
+      <a href="booking.html">Pesan Tiket</a>
+      <a href="#destinasi">Destinasi</a>
+      <a href="login.html" class="nav-admin-btn">⚙ Admin</a>
+    </div>
+
+    <button class="nav-hamburger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+
+  <!-- Mobile nav -->
+  <div class="nav-mobile">
+    <a href="index.html">Beranda</a>
+    <a href="events.html">Agenda Event</a>
+    <a href="booking.html">Pesan Tiket</a>
+    <a href="#destinasi">Destinasi</a>
+    <a href="login.html">Login Admin</a>
+  </div>
+</nav>
+
+
+<!-- ════════════════════════════════════════
+     HERO SECTION
+     Parallax background + entrance animation
+     ════════════════════════════════════════ -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-noise"></div>
+
+  <div class="container">
+    <div class="hero-content">
+      <div class="hero-badge">
+        <span class="dot"></span>
+        Destinasi Unggulan Bengkulu 2025
+      </div>
+
+      <h1 class="hero-title">
+        Jelajahi<br>
+        <span class="line-accent">Pesona</span><br>
+        <span class="line-italic">Bengkulu</span>
+      </h1>
+
+      <p class="hero-desc">
+        Dari debur ombak Pantai Panjang yang memesona hingga megahnya Benteng Marlborough
+        berusia tiga abad — Bengkulu menyimpan warisan alam dan sejarah yang tak tertandingi.
+      </p>
+
+      <div class="hero-actions">
+        <a href="#destinasi" class="btn btn-primary">
+          ✦ Jelajahi Destinasi
+        </a>
+        <a href="booking.html" class="btn btn-outline">
+          Pesan Tiket →
+        </a>
+      </div>
+
+      <div class="hero-stats">
+        <div class="hero-stat-item">
+          <span class="hero-stat-num" data-count="28">28</span>
+          <span class="hero-stat-label">Destinasi Aktif</span>
+        </div>
+        <div class="hero-stat-item">
+          <span class="hero-stat-num" data-count="142000">142K</span>
+          <span class="hero-stat-label">Pengunjung / Tahun</span>
+        </div>
+        <div class="hero-stat-item">
+          <span class="hero-stat-num" data-count="18">18</span>
+          <span class="hero-stat-label">Event Tahunan</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-scroll-hint">
+    <div class="scroll-line"></div>
+    <span>Gulir ke bawah</span>
+  </div>
+</section>
+
+
+<!-- ════════════════════════════════════════
+     ABOUT SECTION
+     ════════════════════════════════════════ -->
+<section class="section" id="about">
+  <div class="container">
+    <div class="about-grid">
+
+      <!-- Image Stack -->
+      <div class="about-image-stack">
+        <div class="about-img-main">
+          <img src="https://images.unsplash.com/photo-1518684079-3c830dcef090?w=800&q=80"
+               alt="Pantai Bengkulu">
+        </div>
+        <div class="about-img-accent">
+          <img src="https://images.unsplash.com/photo-1590781832649-71e5ef31e1a5?w=500&q=80"
+               alt="Budaya Bengkulu">
+        </div>
+        <div class="about-badge-float">
+          <span class="num" data-count="300">300</span>
+          <span class="lbl">Tahun Sejarah</span>
+        </div>
+      </div>
+
+      <!-- Text Content -->
+      <div class="about-text">
+        <p class="section-label">Tentang Bengkulu</p>
+        <h2 class="section-title">
+          Provinsi dengan<br>
+          <em>Warisan Dunia</em>
+        </h2>
+        <p class="section-desc">
+          Bengkulu adalah provinsi di pantai barat Sumatera yang memiliki kekayaan
+          luar biasa: mulai dari Rafflesia arnoldii terbesar di dunia, benteng kolonial
+          bersejarah, hingga pantai pasir putih sepanjang 525 km yang belum banyak terjamah.
+        </p>
+
+        <div class="about-features">
+          <div class="about-feature">
+            <div class="about-feature-icon">🌊</div>
+            <div class="about-feature-text">
+              <h4>Keindahan Alam Tiada Duanya</h4>
+              <p>Pantai, danau vulkanik, dan hutan tropis yang masih terjaga keasliannya.</p>
+            </div>
+          </div>
+          <div class="about-feature">
+            <div class="about-feature-icon">🏰</div>
+            <div class="about-feature-text">
+              <h4>Warisan Sejarah Kolonial</h4>
+              <p>Benteng Marlborough, salah satu benteng Inggris terkuat di Asia Tenggara.</p>
+            </div>
+          </div>
+          <div class="about-feature">
+            <div class="about-feature-icon">🌺</div>
+            <div class="about-feature-text">
+              <h4>Flora Endemik Langka</h4>
+              <p>Habitat Rafflesia arnoldii dan Amorphophallus titanum yang hanya ada di sini.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ════════════════════════════════════════
+     DESTINATION GRID
+     /* SELECT d.id, d.nama_destinasi, d.kategori, d.lokasi,
+        d.harga_tiket, d.rating, d.deskripsi,
+        GROUP_CONCAT(f.nama_fasilitas) AS fasilitas
+        FROM destinasi d
+        LEFT JOIN fasilitas f ON d.id = f.destinasi_id
+        WHERE d.status = 'aktif'
+        GROUP BY d.id
+        ORDER BY d.rating DESC */
+     ════════════════════════════════════════ -->
+<section class="section" id="destinasi">
+  <div class="container">
+    <div class="dest-header">
+      <div>
+        <p class="section-label">Destinasi Pilihan</p>
+        <h2 class="section-title">Tempat yang <em>Wajib</em> Dikunjungi</h2>
+      </div>
+      <div style="display:flex; gap:12px; align-items:center; flex-wrap:wrap;">
+        <div class="filter-pills">
+          <button class="filter-pill active">Semua</button>
+          <button class="filter-pill">Pantai</button>
+          <button class="filter-pill">Sejarah</button>
+          <button class="filter-pill">Alam</button>
+          <button class="filter-pill">Pulau</button>
+        </div>
+        <a href="#" class="btn btn-ghost">Lihat semua →</a>
+      </div>
+    </div>
+
+    <!-- Asymmetric Grid Layout -->
+    <div class="dest-grid">
+
+      <!-- FEATURED: Pantai Panjang -->
+      <!-- Data Row: destinasi.id=1, nama='Pantai Panjang', kategori='Pantai', rating=4.8 -->
+      <article class="dest-card dest-featured" onclick="window.location.href='detail-destinasi.html'">
+        <img class="dest-card-img"
+             src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=1200&q=80"
+             alt="Pantai Panjang Bengkulu">
+        <div class="dest-card-overlay"></div>
+        <div class="dest-card-content">
+          <span class="dest-card-tag">★ 4.8 • Pantai Unggulan</span>
+          <h3 class="dest-card-title">Pantai Panjang</h3>
+          <div class="dest-card-meta">
+            <span>📍 Kota Bengkulu</span>
+            <span>🕗 Buka 24 Jam</span>
+            <span>🎟 Rp 15.000</span>
+          </div>
+          <!-- fasilitas JOIN: parking, toilet, gazebo, food court -->
+          <div class="dest-card-facilities">
+            <span class="facility-pill">🅿 Parkir</span>
+            <span class="facility-pill">🚿 Toilet</span>
+            <span class="facility-pill">⛱ Gazebo</span>
+            <span class="facility-pill">🍽 Kuliner</span>
+          </div>
+          <div class="dest-card-cta">
+            <a class="btn btn-primary btn-sm">Lihat Detail →</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- TALL: Benteng Marlborough -->
+      <!-- Data Row: destinasi.id=2, nama='Benteng Marlborough', kategori='Sejarah', rating=4.7 -->
+      <article class="dest-card dest-tall" onclick="window.location.href='detail-destinasi.html'">
+        <img class="dest-card-img"
+             src="https://images.unsplash.com/photo-1590781832649-71e5ef31e1a5?w=600&q=80"
+             alt="Benteng Marlborough">
+        <div class="dest-card-overlay"></div>
+        <div class="dest-card-content">
+          <span class="dest-card-tag">★ 4.7 • Sejarah</span>
+          <h3 class="dest-card-title">Benteng Marlborough</h3>
+          <div class="dest-card-meta">
+            <span>📍 Kota Bengkulu</span>
+            <span>🎟 Rp 25.000</span>
+          </div>
+          <div class="dest-card-facilities">
+            <span class="facility-pill">🏛 Museum</span>
+            <span class="facility-pill">📸 Foto Spot</span>
+          </div>
+          <div class="dest-card-cta">
+            <a class="btn btn-primary btn-sm">Lihat Detail →</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- Danau Dendam Tak Sudah -->
+      <!-- Data Row: destinasi.id=3, nama='Danau Dendam Tak Sudah', kategori='Alam', rating=4.6 -->
+      <article class="dest-card" onclick="window.location.href='detail-destinasi.html'">
+        <img class="dest-card-img"
+             src="https://images.unsplash.com/photo-1439405326854-014607f694d7?w=600&q=80"
+             alt="Danau Dendam Tak Sudah">
+        <div class="dest-card-overlay"></div>
+        <div class="dest-card-content">
+          <span class="dest-card-tag">★ 4.6 • Alam</span>
+          <h3 class="dest-card-title">Danau Dendam Tak Sudah</h3>
+          <div class="dest-card-meta">
+            <span>📍 Bengkulu Tengah</span>
+            <span>🎟 Rp 10.000</span>
+          </div>
+          <div class="dest-card-facilities">
+            <span class="facility-pill">🚣 Perahu</span>
+            <span class="facility-pill">🌿 Trekking</span>
+          </div>
+          <div class="dest-card-cta">
+            <a class="btn btn-primary btn-sm">Lihat Detail →</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- Pulau Tikus -->
+      <!-- Data Row: destinasi.id=4, nama='Pulau Tikus', kategori='Pulau', rating=4.9 -->
+      <article class="dest-card" onclick="window.location.href='detail-destinasi.html'">
+        <img class="dest-card-img"
+             src="https://images.unsplash.com/photo-1559128010-7c1ad6e1b6a5?w=600&q=80"
+             alt="Pulau Tikus">
+        <div class="dest-card-overlay"></div>
+        <div class="dest-card-content">
+          <span class="dest-card-tag">★ 4.9 • Pulau Eksotis</span>
+          <h3 class="dest-card-title">Pulau Tikus</h3>
+          <div class="dest-card-meta">
+            <span>📍 Teluk Bengkulu</span>
+            <span>🎟 Rp 50.000</span>
+          </div>
+          <div class="dest-card-facilities">
+            <span class="facility-pill">🤿 Snorkeling</span>
+            <span class="facility-pill">🐠 Terumbu Karang</span>
+          </div>
+          <div class="dest-card-cta">
+            <a class="btn btn-primary btn-sm">Lihat Detail →</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- Bukit Kaba -->
+      <!-- Data Row: destinasi.id=5, nama='Bukit Kaba', kategori='Alam', rating=4.7 -->
+      <article class="dest-card" onclick="window.location.href='detail-destinasi.html'">
+        <img class="dest-card-img"
+             src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=600&q=80"
+             alt="Bukit Kaba">
+        <div class="dest-card-overlay"></div>
+        <div class="dest-card-content">
+          <span class="dest-card-tag">★ 4.7 • Vulkanik</span>
+          <h3 class="dest-card-title">Bukit Kaba</h3>
+          <div class="dest-card-meta">
+            <span>📍 Rejang Lebong</span>
+            <span>🎟 Rp 20.000</span>
+          </div>
+          <div class="dest-card-facilities">
+            <span class="facility-pill">⛺ Camping</span>
+            <span class="facility-pill">🥾 Hiking</span>
+          </div>
+          <div class="dest-card-cta">
+            <a class="btn btn-primary btn-sm">Lihat Detail →</a>
+          </div>
+        </div>
+      </article>
+
+    </div><!-- /dest-grid -->
+  </div>
+</section>
+
+
+<!-- ════════════════════════════════════════
+     CTA SECTION
+     ════════════════════════════════════════ -->
+<section class="cta-section">
+  <div class="container">
+    <div class="cta-inner">
+      <div class="cta-text">
+        <h2>Siap Menjelajah <em style="color:var(--cyan)">Bengkulu</em>?</h2>
+        <p>Pesan tiket masuk sekarang dan rencanakan petualangan tak terlupakan
+           bersama orang-orang terkasih di destinasi terbaik Bengkulu.</p>
+      </div>
+      <div class="cta-actions">
+        <a href="booking.html" class="btn btn-primary">🎟 Pesan Tiket Sekarang</a>
+        <a href="events.html" class="btn btn-outline">📅 Lihat Agenda Event</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ════════════════════════════════════════
+     FOOTER
+     ════════════════════════════════════════ -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <p class="logo">Wisata <span>Bengkulu</span></p>
+        <p>Portal resmi sistem informasi pariwisata Provinsi Bengkulu.
+           Menghubungkan wisatawan dengan keindahan alam, sejarah, dan budaya Bengkulu.</p>
+        <div class="footer-social">
+          <a href="#" class="social-btn">𝕏</a>
+          <a href="#" class="social-btn">📘</a>
+          <a href="#" class="social-btn">📸</a>
+          <a href="#" class="social-btn">▶️</a>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h4>Destinasi</h4>
+        <ul>
+          <li><a href="detail-destinasi.html">Pantai Panjang</a></li>
+          <li><a href="detail-destinasi.html">Benteng Marlborough</a></li>
+          <li><a href="detail-destinasi.html">Danau Dendam Tak Sudah</a></li>
+          <li><a href="detail-destinasi.html">Pulau Tikus</a></li>
+          <li><a href="detail-destinasi.html">Bukit Kaba</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Layanan</h4>
+        <ul>
+          <li><a href="booking.html">Pesan Tiket</a></li>
+          <li><a href="events.html">Agenda Event</a></li>
+          <li><a href="confirmation.html">Cek Tiket</a></li>
+          <li><a href="#">Panduan Wisata</a></li>
+          <li><a href="#">Kontak Kami</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Kontak</h4>
+        <ul>
+          <li><a href="#">📍 Jl. Ratu Samban No.1, Bengkulu</a></li>
+          <li><a href="tel:+627368888">📞 (0736) 888-8888</a></li>
+          <li><a href="mailto:info@wisatabengkulu.go.id">✉ info@wisatabengkulu.go.id</a></li>
+          <li><a href="#">🕗 Senin–Jumat, 08.00–16.00</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>© 2025 Dinas Pariwisata Provinsi Bengkulu. Semua hak dilindungi.</p>
+      <p>Dibuat dengan ❤ untuk kemajuan pariwisata Bengkulu</p>
+    </div>
+  </div>
+</footer>
+
+<!-- Filter pill interaction -->
+<script>
+document.querySelectorAll('.filter-pill').forEach(pill => {
+  pill.addEventListener('click', function() {
+    document.querySelectorAll('.filter-pill').forEach(p => p.classList.remove('active'));
+    this.classList.add('active');
+  });
+});
+</script>
+
+</body>
+</html>

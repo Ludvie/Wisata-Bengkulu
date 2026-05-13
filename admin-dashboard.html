@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wisata Bengkulu | Admin Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+
+    <style>
+        /* Styling Khusus Layout Admin Dashboard */
+        .admin-layout {
+            display: flex;
+            min-height: 100vh;
+            padding-top: 5rem; /* Memberi ruang agar tidak tertutup navbar utama */
+        }
+
+        /* Sidebar Kiri */
+        .admin-sidebar {
+            width: 280px;
+            padding: 2rem;
+            margin: 2rem 1rem 2rem 2rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+            height: calc(100vh - 9rem);
+            position: sticky;
+            top: 7rem;
+        }
+
+        .admin-sidebar a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 1rem;
+            padding: 1rem;
+            border-radius: 12px;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .admin-sidebar a:hover, .admin-sidebar a.active {
+            background: rgba(255, 255, 255, 0.1);
+            color: var(--text-main);
+            border-left: 4px solid var(--accent);
+        }
+
+        /* Area Konten Kanan */
+        .admin-content {
+            flex: 1;
+            padding: 2rem;
+            margin: 2rem 2rem 2rem 1rem;
+            height: calc(100vh - 9rem);
+            overflow-y: auto;
+        }
+
+        .admin-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+
+        /* Styling Tabel Glassmorphism */
+        .table-container {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+            margin-top: 1rem;
+        }
+
+        thead tr {
+            border-bottom: 1px solid var(--glass-border);
+        }
+
+        th {
+            padding: 1.5rem 1rem;
+            color: var(--accent);
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 0.85rem;
+            letter-spacing: 1px;
+        }
+
+        td {
+            padding: 1.5rem 1rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            color: var(--text-main);
+            font-size: 0.95rem;
+        }
+
+        tbody tr {
+            transition: background 0.3s ease;
+        }
+
+        tbody tr:hover {
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .status-badge {
+            padding: 0.4rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            background: rgba(74, 222, 128, 0.2);
+            color: #4ade80;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Gunakan Navbar yang sama untuk navigasi cepat -->
+    <nav>
+        <div class="logo"><h3>Bengkulu. <span style="font-size:1rem; color:var(--accent);">[Panel Admin]</span></h3></div>
+        <div class="links">
+            <a href="index.html">Lihat Website</a>
+            <a href="#" style="color: #ff6b6b;">Logout</a>
+        </div>
+    </nav>
+
+    <div class="admin-layout">
+        
+        <!-- SIDEBAR ADMIN -->
+        <aside class="admin-sidebar glass">
+            <h3 style="margin-bottom: 1rem; font-size: 1.2rem;">Menu Admin</h3>
+            <a href="#" class="active">Data Pengunjung & Tiket</a>
+            <a href="#">Kelola Destinasi</a>
+            <a href="#">Kelola Event</a>
+            <a href="#">Laporan Pendapatan</a>
+        </aside>
+
+        <!-- KONTEN UTAMA ADMIN -->
+        <main class="admin-content glass">
+            <div class="admin-header">
+                <div>
+                    <!-- Merepresentasikan Data Session dari Tabel Admin -->
+                    <h2>Data Transaksi Pengunjung</h2>
+                    <p style="color: var(--text-muted); margin-top: 0.5rem;">Selamat datang, Admin Utama (admin1)</p>
+                </div>
+                <button style="width: auto; padding: 0.8rem 1.5rem;">Ekspor Laporan (PDF)</button>
+            </div>
+
+            <!-- TABEL DATA PENGUNJUNG & TIKET -->
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>No</th>
+                            <th>Nama Pengunjung</th>
+                            <th>Destinasi</th>
+                            <th>Tgl Kunjungan</th>
+                            <th>Jml Tiket</th>
+                            <th>Total Harga</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <!-- DATA INI MEREPRESENTASIKAN HASIL QUERY JOIN: -->
+                        <!-- SELECT pengunjung.nama_pengunjung, destinasi.nama_destinasi, tiket.tanggal_kunjungan... -->
+                        
+                        <tr class="data-row">
+                            <td>1</td>
+                            <td>Andi</td>
+                            <td>Pantai Panjang</td>
+                            <td>10 Mei 2026</td>
+                            <td>2</td>
+                            <td>Rp 30.000</td>
+                            <td><span class="status-badge">Lunas</span></td>
+                        </tr>
+                        <tr class="data-row">
+                            <td>2</td>
+                            <td>Siska</td>
+                            <td>Benteng Marlborough</td>
+                            <td>11 Mei 2026</td>
+                            <td>1</td>
+                            <td>Rp 10.000</td>
+                            <td><span class="status-badge">Lunas</span></td>
+                        </tr>
+                        <tr class="data-row">
+                            <td>3</td>
+                            <td>Rina</td>
+                            <td>Danau Dendam Tak Sudah</td>
+                            <td>12 Mei 2026</td>
+                            <td>3</td>
+                            <td>Rp 36.000</td>
+                            <td><span class="status-badge">Lunas</span></td>
+                        </tr>
+                        <tr class="data-row">
+                            <td>4</td>
+                            <td>Doni</td>
+                            <td>Pulau Tikus</td>
+                            <td>13 Mei 2026</td>
+                            <td>2</td>
+                            <td>Rp 40.000</td>
+                            <td><span class="status-badge">Lunas</span></td>
+                        </tr>
+                        <tr class="data-row">
+                            <td>5</td>
+                            <td>Putri</td>
+                            <td>Bukit Kaba</td>
+                            <td>14 Mei 2026</td>
+                            <td>1</td>
+                            <td>Rp 18.000</td>
+                            <td><span class="status-badge">Lunas</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </main>
+    </div>
+
+    <!-- Animasi GSAP Khusus Admin -->
+    <script>
+        gsap.from(".admin-sidebar", {
+            duration: 0.8,
+            x: -50,
+            opacity: 0,
+            ease: "power3.out",
+            delay: 0.2
+        });
+
+        gsap.from(".admin-content", {
+            duration: 0.8,
+            y: 30,
+            opacity: 0,
+            ease: "power3.out",
+            delay: 0.4
+        });
+
+        gsap.from(".data-row", {
+            duration: 0.5,
+            y: 20,
+            opacity: 0,
+            stagger: 0.1,
+            ease: "power2.out",
+            delay: 0.8
+        });
+    </script>
+</body>
+</html>

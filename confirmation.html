@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wisata Bengkulu | E-Ticket</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- GSAP Libraries -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    
+    <style>
+        /* Styling Khusus untuk E-Ticket Card */
+        .ticket-container {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 8rem 5% 5rem;
+        }
+
+        .ticket-card {
+            display: flex;
+            max-width: 800px;
+            width: 100%;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .ticket-details {
+            flex: 2;
+            padding: 3rem;
+            border-right: 2px dashed rgba(255, 255, 255, 0.2);
+        }
+
+        .ticket-qr {
+            flex: 1;
+            padding: 3rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background: rgba(0, 0, 0, 0.2); /* Sedikit lebih gelap untuk kontras */
+        }
+
+        .ticket-header {
+            margin-bottom: 2rem;
+            border-bottom: 1px solid var(--glass-border);
+            padding-bottom: 1rem;
+        }
+
+        .ticket-header h2 {
+            font-size: 2rem;
+            color: var(--accent);
+        }
+
+        .ticket-header p {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            margin-top: 0.5rem;
+        }
+
+        .detail-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 1.5rem;
+        }
+
+        .detail-item span {
+            display: block;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 0.3rem;
+        }
+
+        .detail-item strong {
+            font-size: 1.2rem;
+            font-weight: 600;
+        }
+
+        .qr-placeholder {
+            width: 150px;
+            height: 150px;
+            background: white;
+            border-radius: 12px;
+            padding: 10px;
+            margin-bottom: 1rem;
+        }
+
+        .qr-placeholder img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        .ticket-actions {
+            margin-top: 2rem;
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 1px solid var(--text-main);
+            color: var(--text-main);
+        }
+
+        .btn-outline:hover {
+            background: rgba(255, 255, 255, 0.1);
+            color: var(--text-main);
+            transform: translateY(-2px);
+        }
+
+        @media (max-width: 768px) {
+            .ticket-card {
+                flex-direction: column;
+            }
+            .ticket-details {
+                border-right: none;
+                border-bottom: 2px dashed rgba(255, 255, 255, 0.2);
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="logo"><h3>Bengkulu.</h3></div>
+        <div class="links">
+            <a href="index.html">Destinasi</a>
+            <a href="events.html">Events</a>
+            <a href="booking.html">Booking Tiket</a>
+        </div>
+    </nav>
+
+    <!-- Ticket Section -->
+    <main class="ticket-container">
+        <!-- Struktur E-Ticket -->
+        <div class="ticket-wrapper">
+            
+            <div style="text-align: center; margin-bottom: 2rem;" class="success-message">
+                <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                    <polyline points="22 4 12 14.01 9 11.01"></polyline>
+                </svg>
+                <h2 style="margin-top: 1rem;">Pemesanan Berhasil!</h2>
+                <p style="color: var(--text-muted);">Tunjukkan e-ticket ini di loket kedatangan.</p>
+            </div>
+
+            <div class="ticket-card glass">
+                
+                <!-- Detail Kiri (Merepresentasikan Data dari Tabel JOIN) -->
+                <div class="ticket-details">
+                    <div class="ticket-header">
+                        <h2>Pantai Panjang</h2>
+                        <p>ID Tiket: TKT-2026-001</p> <!-- Mock data ID Tiket -->
+                    </div>
+
+                    <div class="detail-row">
+                        <div class="detail-item">
+                            <span>Nama Pengunjung</span>
+                            <strong>Ludvie Pradya</strong> <!-- Mock data Nama dari tabel Pengunjung -->
+                        </div>
+                        <div class="detail-item" style="text-align: right;">
+                            <span>Tanggal Kunjungan</span>
+                            <strong>15 Mei 2026</strong>
+                        </div>
+                    </div>
+
+                    <div class="detail-row">
+                        <div class="detail-item">
+                            <span>Jumlah Tiket</span>
+                            <strong>2 Orang</strong>
+                        </div>
+                        <div class="detail-item" style="text-align: right;">
+                            <span>Total Harga</span>
+                            <strong>Rp 30.000</strong> <!-- Dihitung dari 2 x Rp 15.000 -->
+                        </div>
+                    </div>
+                    
+                    <div class="detail-row" style="margin-bottom: 0;">
+                        <div class="detail-item">
+                            <span>Status Pembayaran</span>
+                            <strong style="color: #4ade80;">LUNAS</strong>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- QR Code Kanan (UI Element) -->
+                <div class="ticket-qr">
+                    <div class="qr-placeholder">
+                        <!-- Dummy QR Code Image -->
+                        <img src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=TKT-2026-001" alt="QR Code">
+                    </div>
+                    <p style="font-size: 0.8rem; color: var(--text-muted); text-align: center;">Scan di Pintu Masuk</p>
+                </div>
+            </div>
+
+            <div class="ticket-actions">
+                <button class="btn-outline" onclick="window.print()">Download PDF</button>
+                <button onclick="window.location.href='index.html'">Kembali ke Beranda</button>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- GSAP Animation Khusus Halaman Konfirmasi -->
+    <script>
+        // Animasi pop-up centang hijau
+        gsap.from(".success-message", {
+            duration: 0.8,
+            y: -30,
+            opacity: 0,
+            ease: "back.out(1.7)"
+        });
+
+        // Animasi kemunculan kartu e-ticket
+        gsap.from(".ticket-card", {
+            duration: 1,
+            y: 50,
+            opacity: 0,
+            scale: 0.95,
+            delay: 0.3,
+            ease: "power3.out"
+        });
+
+        // Animasi tombol actions
+        gsap.from(".ticket-actions button", {
+            duration: 0.6,
+            y: 20,
+            opacity: 0,
+            stagger: 0.2,
+            delay: 0.8,
+            ease: "power2.out"
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Agenda Event Wisata — Bengkulu</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+  <script src="script.js" defer></script>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar scrolled">
+  <div class="container">
+    <a href="index.html" class="nav-brand">
+      <span class="nav-brand-main">Wisata Bengkulu</span>
+      <span class="nav-brand-sub">Sistem Informasi Pariwisata</span>
+    </a>
+    <div class="nav-links">
+      <a href="index.html">Beranda</a>
+      <a href="events.html" class="active">Agenda</a>
+      <a href="booking.html">Pesan Tiket</a>
+      <a href="index.html#destinasi">Destinasi</a>
+      <a href="login.html" class="nav-admin-btn">⚙ Admin</a>
+    </div>
+    <button class="nav-hamburger"><span></span><span></span><span></span></button>
+  </div>
+  <div class="nav-mobile">
+    <a href="index.html">Beranda</a>
+    <a href="events.html">Agenda Event</a>
+    <a href="booking.html">Pesan Tiket</a>
+    <a href="index.html#destinasi">Destinasi</a>
+    <a href="login.html">Login Admin</a>
+  </div>
+</nav>
+
+<!-- PAGE HEADER -->
+<div class="page-header">
+  <div class="container" style="position:relative;z-index:1;">
+    <p class="section-label" style="justify-content:center;">Kalender Wisata 2025</p>
+    <h1 class="section-title" style="text-align:center;">
+      Agenda <em>Event</em> Bengkulu
+    </h1>
+    <p class="section-desc" style="text-align:center;margin:0 auto;">
+      Jangan lewatkan festival, pertunjukan budaya, dan event wisata seru
+      yang akan diselenggarakan di berbagai destinasi Bengkulu.
+    </p>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════
+     EVENT TIMELINE
+     /* SELECT e.id, e.nama_event, e.deskripsi, e.tanggal_mulai,
+        e.tanggal_selesai, e.harga_tiket, e.status, e.kuota,
+        d.nama_destinasi, d.lokasi
+        FROM event_wisata e
+        JOIN destinasi d ON e.destinasi_id = d.id
+        WHERE e.tanggal_mulai >= CURDATE()
+        ORDER BY e.tanggal_mulai ASC */
+     ════════════════════════════════════════ -->
+<section class="section">
+  <div class="container">
+    <div style="display:grid;grid-template-columns:1fr 320px;gap:48px;align-items:start;">
+
+      <!-- Timeline -->
+      <div>
+        <p class="section-label">Mendatang</p>
+        <div class="events-timeline">
+
+          <!-- Event 1 — Pantai Panjang -->
+          <!-- event_wisata.id=1, destinasi_id=1, JOIN destinasi -->
+          <article class="event-item">
+            <div class="event-date-badge">
+              <span class="day">19</span>
+              <span class="mon">Jul 2025</span>
+            </div>
+            <h2 class="event-title">Festival Laut Bengkulu</h2>
+            <p class="event-location">
+              🌊 Pantai Panjang, Kota Bengkulu
+              <span style="color:var(--grey);margin-left:8px;">• JOIN: destinasi.nama_destinasi</span>
+            </p>
+            <p class="event-desc">
+              Perayaan tahunan kebudayaan laut Bengkulu yang menampilkan lomba renang tradisional,
+              parade perahu nelayan berhias, pertunjukan tarian adat, serta konser musik akustik
+              di tepi pantai. Dihadiri ribuan pengunjung dari seluruh penjuru Sumatera.
+            </p>
+            <div class="event-footer">
+              <div style="display:flex;gap:20px;flex-wrap:wrap;">
+                <span style="font-size:0.82rem;color:var(--grey);">📅 19 – 21 Juli 2025</span>
+                <span style="font-size:0.82rem;color:var(--grey);">👥 Kuota: 5.000 pengunjung/hari</span>
+                <span style="font-size:0.82rem;color:var(--grey);">🎟 Rp 35.000</span>
+              </div>
+              <div style="display:flex;gap:10px;align-items:center;">
+                <span class="event-status open">Pendaftaran Buka</span>
+                <a href="booking.html" class="btn btn-primary btn-sm">Daftar →</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Event 2 — Benteng Marlborough -->
+          <!-- event_wisata.id=2, destinasi_id=2 -->
+          <article class="event-item">
+            <div class="event-date-badge">
+              <span class="day">04</span>
+              <span class="mon">Agt 2025</span>
+            </div>
+            <h2 class="event-title">Malam Budaya Marlborough</h2>
+            <p class="event-location">🏰 Benteng Marlborough, Kota Bengkulu</p>
+            <p class="event-desc">
+              Pertunjukan seni dan budaya malam hari di kompleks Benteng Marlborough bersejarah.
+              Menampilkan pertunjukan drama kolosal tentang sejarah kolonial Bengkulu, pameran
+              artefak berusia ratusan tahun, dan kuliner tradisional khas Bengkulu.
+            </p>
+            <div class="event-footer">
+              <div style="display:flex;gap:20px;flex-wrap:wrap;">
+                <span style="font-size:0.82rem;color:var(--grey);">📅 4 – 5 Agustus 2025</span>
+                <span style="font-size:0.82rem;color:var(--grey);">👥 Kuota: 800 pengunjung</span>
+                <span style="font-size:0.82rem;color:var(--grey);">🎟 Rp 50.000</span>
+              </div>
+              <div style="display:flex;gap:10px;align-items:center;">
+                <span class="event-status soon">Segera Dibuka</span>
+                <a href="booking.html" class="btn btn-outline btn-sm">Info →</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Event 3 — Danau Dendam -->
+          <!-- event_wisata.id=3, destinasi_id=3 -->
+          <article class="event-item">
+            <div class="event-date-badge">
+              <span class="day">17</span>
+              <span class="mon">Agt 2025</span>
+            </div>
+            <h2 class="event-title">Lomba Dayung Danau Dendam</h2>
+            <p class="event-location">💧 Danau Dendam Tak Sudah, Bengkulu Tengah</p>
+            <p class="event-desc">
+              Kejuaraan dayung tradisional tahunan yang diadakan di atas Danau Dendam Tak Sudah
+              dalam rangka memperingati HUT RI. Perlombaan melibatkan tim dari 10 kabupaten
+              di Bengkulu, dimeriahkan dengan pertunjukan anggrek endemik dan pertunjukan rakit.
+            </p>
+            <div class="event-footer">
+              <div style="display:flex;gap:20px;flex-wrap:wrap;">
+                <span style="font-size:0.82rem;color:var(--grey);">📅 17 Agustus 2025</span>
+                <span style="font-size:0.82rem;color:var(--grey);">👥 Kuota: 2.000 pengunjung</span>
+                <span style="font-size:0.82rem;color:var(--grey);">🎟 Gratis</span>
+              </div>
+              <div style="display:flex;gap:10px;align-items:center;">
+                <span class="event-status open">Pendaftaran Buka</span>
+                <a href="booking.html" class="btn btn-primary btn-sm">Daftar →</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Event 4 — Pulau Tikus -->
+          <!-- event_wisata.id=4, destinasi_id=4 -->
+          <article class="event-item">
+            <div class="event-date-badge">
+              <span class="day">12</span>
+              <span class="mon">Sep 2025</span>
+            </div>
+            <h2 class="event-title">Bengkulu Snorkeling Championship</h2>
+            <p class="event-location">🏝 Pulau Tikus, Teluk Bengkulu</p>
+            <p class="event-desc">
+              Kompetisi snorkeling dan fotografi bawah laut pertama di Bengkulu yang berlokasi
+              di Pulau Tikus dengan keindahan terumbu karang dan biota laut yang masih terjaga.
+              Terbuka untuk peserta usia 15 tahun ke atas.
+            </p>
+            <div class="event-footer">
+              <div style="display:flex;gap:20px;flex-wrap:wrap;">
+                <span style="font-size:0.82rem;color:var(--grey);">📅 12 – 13 September 2025</span>
+                <span style="font-size:0.82rem;color:var(--grey);">👥 Kuota: 300 peserta</span>
+                <span style="font-size:0.82rem;color:var(--grey);">🎟 Rp 200.000</span>
+              </div>
+              <div style="display:flex;gap:10px;align-items:center;">
+                <span class="event-status soon">Segera Dibuka</span>
+                <a href="booking.html" class="btn btn-outline btn-sm">Info →</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Event 5 — Bukit Kaba -->
+          <!-- event_wisata.id=5, destinasi_id=5 -->
+          <article class="event-item">
+            <div class="event-date-badge">
+              <span class="day">05</span>
+              <span class="mon">Okt 2025</span>
+            </div>
+            <h2 class="event-title">Bengkulu Hiking & Camping Festival</h2>
+            <p class="event-location">🏔 Bukit Kaba, Rejang Lebong</p>
+            <p class="event-desc">
+              Festival pendakian dan berkemah di kawasan Gunung Berapi Bukit Kaba. Tersedia
+              paket sunrise hiking, camping bertahap, dan workshop survival di alam terbuka.
+              Kegiatan dipandu oleh ranger berpengalaman dengan standar keselamatan internasional.
+            </p>
+            <div class="event-footer">
+              <div style="display:flex;gap:20px;flex-wrap:wrap;">
+                <span style="font-size:0.82rem;color:var(--grey);">📅 5 – 7 Oktober 2025</span>
+                <span style="font-size:0.82rem;color:var(--grey);">👥 Kuota: 500 peserta</span>
+                <span style="font-size:0.82rem;color:var(--grey);">🎟 Rp 150.000</span>
+              </div>
+              <div style="display:flex;gap:10px;align-items:center;">
+                <span class="event-status open">Pendaftaran Buka</span>
+                <a href="booking.html" class="btn btn-primary btn-sm">Daftar →</a>
+              </div>
+            </div>
+          </article>
+
+        </div>
+      </div>
+
+      <!-- Sidebar: Event Calendar & Stats -->
+      <aside style="position:sticky;top:100px;">
+        <!-- Mini Calendar -->
+        <div class="glass-card" style="padding:28px;margin-bottom:24px;">
+          <h3 style="font-family:var(--font-display);font-size:1.05rem;margin-bottom:20px;">Kalender Juli 2025</h3>
+          <div style="display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center;">
+            <div style="font-size:0.65rem;color:var(--grey-dim);padding:4px 0;font-weight:600;">Min</div>
+            <div style="font-size:0.65rem;color:var(--grey-dim);padding:4px 0;font-weight:600;">Sen</div>
+            <div style="font-size:0.65rem;color:var(--grey-dim);padding:4px 0;font-weight:600;">Sel</div>
+            <div style="font-size:0.65rem;color:var(--grey-dim);padding:4px 0;font-weight:600;">Rab</div>
+            <div style="font-size:0.65rem;color:var(--grey-dim);padding:4px 0;font-weight:600;">Kam</div>
+            <div style="font-size:0.65rem;color:var(--grey-dim);padding:4px 0;font-weight:600;">Jum</div>
+            <div style="font-size:0.65rem;color:var(--grey-dim);padding:4px 0;font-weight:600;">Sab</div>
+            <!-- Days -->
+            <div style="font-size:0.78rem;color:var(--grey-dim);padding:6px 0;"></div>
+            <div style="font-size:0.78rem;color:var(--grey);padding:6px 0;">1</div>
+            <div style="font-size:0.78rem;color:var(--grey);padding:6px 0;">2</div>
+            <div style="font-size:0.78rem;color:var(--grey);padding:6px 0;">3</div>
+            <div style="font-size:0.78rem;color:var(--grey);padding:6px 0;">4</div>
+            <div style="font-size:0.78rem;color:var(--grey);padding:6px 0;">5</div>
+            <div style="font-size:0.78rem;color:var(--grey);padding:6px 0;">6</div>
+            <div style="font-size:0.78rem;color:var(--grey);padding:6px 0;">7</div>
+            <div style="font-size:0.78rem;color:var(--grey);padding:6px 0;">8</div>
+            <div style="font-size:0.78rem;color:var(--grey);padding:6px 0;">9</div>
+            <div style="font-size:0.78rem;color:var(--grey);padding:6px 0;">10</div>
+            <div style="font-size:0.78rem;color:var(--grey);padding:6px 0;">11</div>
+            <div style="font-size:0.78rem;color:var(--grey);padding:6px 0;">12</div>
+            <div style="font-size:0.78rem;color:var(--grey);padding:6px 0;">13</div>
+            <div style="font-size:0.78rem;color:var(--grey);padding:6px 0;">14</div>
+            <div style="font-size:0.78rem;color:var(--grey);padding:6px 0;">15</div>
+            <div style="font-size:0.78rem;color:var(--grey);padding:6px 0;">16</div>
+            <div style="font-size:0.78rem;color:var(--grey);padding:6px 0;">17</div>
+            <div style="font-size:0.78rem;color:var(--grey);padding:6px 0;">18</div>
+            <div style="font-size:0.78rem;padding:6px;background:var(--cyan-glow);border-radius:6px;color:var(--cyan);font-weight:700;border:1px solid var(--cyan-border);">19</div>
+            <div style="font-size:0.78rem;padding:6px;background:var(--cyan-glow);border-radius:6px;color:var(--cyan);font-weight:700;">20</div>
+            <div style="font-size:0.78rem;padding:6px;background:var(--cyan-glow);border-radius:6px;color:var(--cyan);font-weight:700;">21</div>
+            <div style="font-size:0.78rem;color:var(--grey);padding:6px 0;">22</div>
+            <div style="font-size:0.78rem;color:var(--grey);padding:6px 0;">23</div>
+            <div style="font-size:0.78rem;color:var(--grey);padding:6px 0;">24</div>
+            <div style="font-size:0.78rem;color:var(--grey);padding:6px 0;">25</div>
+            <div style="font-size:0.78rem;color:var(--grey);padding:6px 0;">26</div>
+            <div style="font-size:0.78rem;color:var(--grey);padding:6px 0;">27</div>
+            <div style="font-size:0.78rem;color:var(--grey);padding:6px 0;">28</div>
+            <div style="font-size:0.78rem;color:var(--grey);padding:6px 0;">29</div>
+            <div style="font-size:0.78rem;color:var(--grey);padding:6px 0;">30</div>
+            <div style="font-size:0.78rem;color:var(--grey);padding:6px 0;">31</div>
+          </div>
+          <div style="margin-top:16px;display:flex;gap:12px;font-size:0.72rem;color:var(--grey);">
+            <span style="display:flex;align-items:center;gap:5px;"><span style="width:10px;height:10px;background:var(--cyan-glow);border:1px solid var(--cyan-border);border-radius:3px;display:inline-block;"></span>Ada Event</span>
+          </div>
+        </div>
+
+        <!-- Stats -->
+        <div class="glass-card" style="padding:24px;margin-bottom:24px;">
+          <h3 style="font-family:var(--font-display);font-size:1rem;margin-bottom:20px;">Statistik Event 2025</h3>
+          <div style="display:flex;flex-direction:column;gap:12px;">
+            <div style="display:flex;justify-content:space-between;font-size:0.84rem;">
+              <span style="color:var(--grey);">Total Event</span>
+              <span style="color:var(--white);font-weight:600;">18 Event</span>
+            </div>
+            <div style="display:flex;justify-content:space-between;font-size:0.84rem;">
+              <span style="color:var(--grey);">Sudah Berlangsung</span>
+              <span style="color:var(--success);font-weight:600;">5 Event</span>
+            </div>
+            <div style="display:flex;justify-content:space-between;font-size:0.84rem;">
+              <span style="color:var(--grey);">Akan Datang</span>
+              <span style="color:var(--cyan);font-weight:600;">13 Event</span>
+            </div>
+            <div style="display:flex;justify-content:space-between;font-size:0.84rem;">
+              <span style="color:var(--grey);">Total Estimasi Pengunjung</span>
+              <span style="color:var(--white);font-weight:600;">42.500 orang</span>
+            </div>
+          </div>
+        </div>
+
+        <a href="booking.html" class="btn btn-primary" style="width:100%;justify-content:center;padding:14px;">
+          🎟 Pesan Tiket Sekarang
+        </a>
+      </aside>
+
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-bottom">
+      <p>© 2025 Dinas Pariwisata Provinsi Bengkulu</p>
+      <a href="index.html" class="btn btn-ghost" style="font-size:0.82rem;">← Kembali ke Beranda</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

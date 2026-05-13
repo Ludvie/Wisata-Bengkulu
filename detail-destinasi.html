@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pantai Panjang — Wisata Bengkulu</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+  <script src="script.js" defer></script>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar scrolled">
+  <div class="container">
+    <a href="index.html" class="nav-brand">
+      <span class="nav-brand-main">Wisata Bengkulu</span>
+      <span class="nav-brand-sub">Sistem Informasi Pariwisata</span>
+    </a>
+    <div class="nav-links">
+      <a href="index.html">Beranda</a>
+      <a href="events.html">Agenda</a>
+      <a href="booking.html">Pesan Tiket</a>
+      <a href="index.html#destinasi" class="active">Destinasi</a>
+      <a href="login.html" class="nav-admin-btn">⚙ Admin</a>
+    </div>
+    <button class="nav-hamburger"><span></span><span></span><span></span></button>
+  </div>
+  <div class="nav-mobile">
+    <a href="index.html">Beranda</a>
+    <a href="events.html">Agenda Event</a>
+    <a href="booking.html">Pesan Tiket</a>
+    <a href="index.html#destinasi">Destinasi</a>
+    <a href="login.html">Login Admin</a>
+  </div>
+</nav>
+
+<!-- ════════════════════════════════════════
+     DETAIL HERO
+     /* SELECT d.* FROM destinasi d WHERE d.id = 1 */
+     ════════════════════════════════════════ -->
+<div class="detail-hero" style="margin-top:70px;">
+  <img class="detail-hero-img"
+       src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=1600&q=80"
+       alt="Pantai Panjang Bengkulu">
+  <div class="detail-hero-overlay"></div>
+  <div class="detail-hero-content">
+    <div class="container">
+      <!-- Breadcrumb -->
+      <div class="breadcrumb">
+        <a href="index.html">Beranda</a>
+        <span class="sep">›</span>
+        <a href="index.html#destinasi">Destinasi</a>
+        <span class="sep">›</span>
+        <span class="current">Pantai Panjang</span>
+      </div>
+      <span class="dest-card-tag" style="margin-bottom:14px; display:inline-block;">🌊 Pantai • Unggulan</span>
+      <h1 style="font-family:var(--font-display);font-size:clamp(2.5rem,5vw,4.5rem);font-weight:900;margin-bottom:12px;">
+        Pantai Panjang
+      </h1>
+      <p style="color:var(--grey);font-size:1rem;display:flex;gap:20px;flex-wrap:wrap;">
+        <span>📍 Kota Bengkulu, Bengkulu</span>
+        <span>★ 4.8 (1.240 ulasan)</span>
+        <span>🎟 Rp 15.000 / orang</span>
+      </p>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════
+     DETAIL BODY
+     /* SELECT d.deskripsi, d.jam_buka, d.jam_tutup, d.koordinat
+        FROM destinasi d WHERE d.id = 1 */
+     /* SELECT f.* FROM fasilitas f WHERE f.destinasi_id = 1 */
+     ════════════════════════════════════════ -->
+<section class="section">
+  <div class="container">
+    <div class="detail-grid">
+
+      <!-- Main Content -->
+      <div class="detail-body">
+        <p class="section-label">Deskripsi Lengkap</p>
+        <h2 class="section-title" style="font-size:1.8rem;">Surga Pantai di Ujung Barat Sumatera</h2>
+
+        <p>Pantai Panjang adalah primadona wisata Kota Bengkulu yang membentang sepanjang kurang
+        lebih 7 kilometer dengan hamparan pasir putih halus dan deburan ombak Samudra Hindia yang
+        dramatis. Pantai ini merupakan salah satu pantai terpanjang di dunia yang terletak dalam
+        kota, menjadikannya destinasi yang sangat mudah dijangkau.</p>
+
+        <p>Di sepanjang pesisir, deretan pohon cemara yang rindang memberikan keteduhan alami bagi
+        para pengunjung. Saat matahari terbenam, langit Pantai Panjang berubah menjadi kanvas
+        warna merah dan oranye yang memukau — momen yang selalu dinantikan para fotografer dan
+        pasangan.</p>
+
+        <p>Kawasan pantai telah dilengkapi dengan berbagai fasilitas penunjang pariwisata modern
+        seperti area parkir luas, toilet bersih, gazebo, serta deretan warung kuliner yang
+        menawarkan hidangan laut segar khas Bengkulu dengan harga terjangkau.</p>
+
+        <!-- Galeri Foto -->
+        <!-- SELECT foto_url FROM galeri_destinasi WHERE destinasi_id = 1 ORDER BY urutan -->
+        <p class="section-label" style="margin-top:40px;">Galeri Foto</p>
+        <div class="detail-gallery">
+          <img src="https://images.unsplash.com/photo-1519046904884-53103b34b206?w=600&q=80"
+               alt="Pantai Panjang siang">
+          <img src="https://images.unsplash.com/photo-1559494007-9f5847c49d94?w=600&q=80"
+               alt="Sunset Pantai Panjang">
+          <img src="https://images.unsplash.com/photo-1501854140801-50d01698950b?w=600&q=80"
+               alt="Hutan cemara Pantai Panjang">
+          <img src="https://images.unsplash.com/photo-1476673160081-cf065607f449?w=600&q=80"
+               alt="Nelayan Pantai Panjang">
+        </div>
+
+        <!-- Booking CTA -->
+        <div style="margin-top:40px; padding:32px; background:var(--glass-bg); border:1px solid var(--cyan-border); border-radius:16px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:20px;">
+          <div>
+            <h3 style="font-family:var(--font-display);font-size:1.4rem;margin-bottom:8px;">Siap Mengunjungi Pantai Panjang?</h3>
+            <p style="color:var(--grey);font-size:0.88rem;">Pesan tiket sekarang dan nikmati keindahan pantai terpanjang di Bengkulu.</p>
+          </div>
+          <a href="booking.html" class="btn btn-primary">🎟 Pesan Tiket — Rp 15.000</a>
+        </div>
+      </div>
+
+      <!-- Sidebar -->
+      <aside class="detail-sidebar">
+
+        <!-- Info Card -->
+        <div class="glass-card detail-info-card">
+          <h3 style="font-family:var(--font-display);font-size:1.1rem;margin-bottom:20px;">Informasi Kunjungan</h3>
+
+          <div class="info-row">
+            <span class="info-icon">🕗</span>
+            <div class="info-content">
+              <label>Jam Buka</label>
+              <span>Buka 24 Jam, Setiap Hari</span>
+            </div>
+          </div>
+          <div class="info-row">
+            <span class="info-icon">🎟</span>
+            <div class="info-content">
+              <label>Harga Tiket</label>
+              <span>Dewasa: Rp 15.000 | Anak: Rp 8.000</span>
+            </div>
+          </div>
+          <div class="info-row">
+            <span class="info-icon">🅿</span>
+            <div class="info-content">
+              <label>Parkir</label>
+              <span>Motor: Rp 3.000 | Mobil: Rp 5.000</span>
+            </div>
+          </div>
+          <div class="info-row">
+            <span class="info-icon">📍</span>
+            <div class="info-content">
+              <label>Lokasi</label>
+              <span>Jl. Pantai Panjang, Kota Bengkulu</span>
+            </div>
+          </div>
+          <div class="info-row">
+            <span class="info-icon">📞</span>
+            <div class="info-content">
+              <label>Kontak Pengelola</label>
+              <span>(0736) 123-4567</span>
+            </div>
+          </div>
+          <div class="info-row" style="border-bottom:none;">
+            <span class="info-icon">⭐</span>
+            <div class="info-content">
+              <label>Rating</label>
+              <span>4.8 / 5.0 (1.240 ulasan)</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Fasilitas Card -->
+        <!-- SELECT f.nama_fasilitas, f.deskripsi FROM fasilitas f WHERE f.destinasi_id = 1 -->
+        <div class="glass-card detail-info-card" style="margin-top:20px;">
+          <h3 style="font-family:var(--font-display);font-size:1.1rem;margin-bottom:20px;">Fasilitas Tersedia</h3>
+          <div class="facility-list">
+            <div class="facility-item"><span class="check">✓</span> Area Parkir Kendaraan</div>
+            <div class="facility-item"><span class="check">✓</span> Toilet & Kamar Mandi Umum</div>
+            <div class="facility-item"><span class="check">✓</span> Gazebo & Area Santai</div>
+            <div class="facility-item"><span class="check">✓</span> Warung & Food Court</div>
+            <div class="facility-item"><span class="check">✓</span> Penyewaan Payung & Tikar</div>
+            <div class="facility-item"><span class="check">✓</span> Spot Foto Instagramable</div>
+            <div class="facility-item"><span class="check">✓</span> Area Jogging Track</div>
+            <div class="facility-item"><span class="check">✓</span> Mushola</div>
+          </div>
+        </div>
+
+        <!-- Event Terdekat -->
+        <div class="glass-card detail-info-card" style="margin-top:20px; border-color:var(--cyan-border);">
+          <h3 style="font-family:var(--font-display);font-size:1.05rem;margin-bottom:16px;">Event di Destinasi Ini</h3>
+          <div style="padding:12px 0;border-bottom:1px solid var(--glass-border);">
+            <p style="font-size:0.8rem;color:var(--cyan);font-weight:600;">19 Jul 2025</p>
+            <p style="font-size:0.88rem;color:var(--white);font-weight:500;margin:4px 0;">Festival Laut Bengkulu</p>
+            <p style="font-size:0.78rem;color:var(--grey);">Lomba renang, parade perahu hias & konser musik</p>
+          </div>
+          <div style="padding:12px 0;">
+            <p style="font-size:0.8rem;color:var(--cyan);font-weight:600;">3 Agt 2025</p>
+            <p style="font-size:0.88rem;color:var(--white);font-weight:500;margin:4px 0;">Sunset Photography Contest</p>
+            <p style="font-size:0.78rem;color:var(--grey);">Kompetisi fotografi sunset terbuka</p>
+          </div>
+          <a href="events.html" class="btn btn-ghost" style="margin-top:8px;font-size:0.82rem;">Lihat semua event →</a>
+        </div>
+
+      </aside>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-bottom">
+      <p>© 2025 Dinas Pariwisata Provinsi Bengkulu</p>
+      <a href="index.html" class="btn btn-ghost" style="font-size:0.82rem;">← Kembali ke Beranda</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

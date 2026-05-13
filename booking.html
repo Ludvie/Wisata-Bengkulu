@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pesan Tiket — Wisata Bengkulu</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+  <script src="script.js" defer></script>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar scrolled">
+  <div class="container">
+    <a href="index.html" class="nav-brand">
+      <span class="nav-brand-main">Wisata Bengkulu</span>
+      <span class="nav-brand-sub">Sistem Informasi Pariwisata</span>
+    </a>
+    <div class="nav-links">
+      <a href="index.html">Beranda</a>
+      <a href="events.html">Agenda</a>
+      <a href="booking.html" class="active">Pesan Tiket</a>
+      <a href="index.html#destinasi">Destinasi</a>
+      <a href="login.html" class="nav-admin-btn">⚙ Admin</a>
+    </div>
+    <button class="nav-hamburger"><span></span><span></span><span></span></button>
+  </div>
+  <div class="nav-mobile">
+    <a href="index.html">Beranda</a>
+    <a href="events.html">Agenda Event</a>
+    <a href="booking.html">Pesan Tiket</a>
+    <a href="index.html#destinasi">Destinasi</a>
+    <a href="login.html">Login Admin</a>
+  </div>
+</nav>
+
+<!-- PAGE HEADER -->
+<div class="page-header">
+  <div class="container" style="position:relative;z-index:1;">
+    <p class="section-label" style="justify-content:center;">Tiket Digital</p>
+    <h1 class="section-title" style="text-align:center;">Pesan <em>Tiket</em> Masuk</h1>
+    <p class="section-desc" style="text-align:center;margin:0 auto;">
+      Isi formulir di bawah ini untuk memesan tiket masuk. E-Ticket akan dikirimkan
+      langsung ke email Anda setelah pembayaran dikonfirmasi.
+    </p>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════
+     BOOKING FORM
+     /* Merepresentasikan:
+        INSERT INTO pengunjung (nama, email, no_telp, kota_asal)
+        VALUES (?, ?, ?, ?)
+        INSERT INTO tiket (pengunjung_id, destinasi_id, tanggal_kunjungan,
+        jenis_tiket, jumlah, total_harga, status)
+        VALUES (?, ?, ?, ?, ?, ?, 'pending') */
+     ════════════════════════════════════════ -->
+<section class="section" style="padding-top:20px;">
+  <div class="container">
+    <div class="booking-layout">
+
+      <!-- FORM -->
+      <div class="form-glass">
+        <h2 class="form-title">Data Pemesan</h2>
+        <p class="form-subtitle">Pastikan data yang Anda isi sudah benar sebelum melanjutkan.</p>
+
+        <form id="bookingForm" action="confirmation.html">
+          <!-- Section 1: Data Pribadi -->
+          <!-- INSERT INTO pengunjung (...) -->
+          <p style="font-size:0.72rem;font-weight:700;text-transform:uppercase;letter-spacing:0.12em;color:var(--grey-dim);margin-bottom:16px;">01 — Data Pribadi</p>
+
+          <div class="form-grid">
+            <div class="form-group">
+              <label class="form-label" for="nama_pengunjung">Nama Lengkap *</label>
+              <input class="form-input" id="nama_pengunjung" name="nama_pengunjung"
+                     type="text" placeholder="Masukkan nama lengkap" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="email_pengunjung">Email *</label>
+              <input class="form-input" id="email_pengunjung" name="email_pengunjung"
+                     type="email" placeholder="email@contoh.com" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="no_telp">Nomor Telepon *</label>
+              <input class="form-input" id="no_telp" name="no_telp"
+                     type="tel" placeholder="+62 812 xxxx xxxx" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="kota_asal">Kota Asal</label>
+              <input class="form-input" id="kota_asal" name="kota_asal"
+                     type="text" placeholder="Jakarta, Bandung, dll.">
+            </div>
+          </div>
+
+          <hr class="form-divider">
+
+          <!-- Section 2: Pilih Destinasi & Tiket -->
+          <!-- INSERT INTO tiket (...) -->
+          <p style="font-size:0.72rem;font-weight:700;text-transform:uppercase;letter-spacing:0.12em;color:var(--grey-dim);margin-bottom:16px;">02 — Pilih Destinasi & Tiket</p>
+
+          <div class="form-grid">
+            <div class="form-group full">
+              <!-- SELECT id, nama_destinasi, harga_tiket FROM destinasi WHERE status='aktif' ORDER BY nama_destinasi -->
+              <label class="form-label" for="destinasi_id">Destinasi *</label>
+              <select class="form-select" id="destinasi_id" name="destinasi_id" required>
+                <option value="">— Pilih Destinasi —</option>
+                <option value="1" data-harga="15000">Pantai Panjang — Rp 15.000</option>
+                <option value="2" data-harga="25000">Benteng Marlborough — Rp 25.000</option>
+                <option value="3" data-harga="10000">Danau Dendam Tak Sudah — Rp 10.000</option>
+                <option value="4" data-harga="50000">Pulau Tikus — Rp 50.000</option>
+                <option value="5" data-harga="20000">Bukit Kaba — Rp 20.000</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="tanggal_kunjungan">Tanggal Kunjungan *</label>
+              <input class="form-input" id="tanggal_kunjungan" name="tanggal_kunjungan"
+                     type="date" min="" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="tiket_jenis">Jenis Tiket *</label>
+              <select class="form-select" id="tiket_jenis" name="tiket_jenis" required>
+                <option value="Dewasa">Dewasa — Rp 25.000</option>
+                <option value="Anak-anak">Anak-anak (≤12 thn) — Rp 15.000</option>
+                <option value="Lansia">Lansia (≥60 thn) — Rp 15.000</option>
+                <option value="Rombongan">Rombongan (≥15 org) — Rp 20.000</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="jumlah_tiket">Jumlah Tiket *</label>
+              <input class="form-input" id="jumlah_tiket" name="jumlah_tiket"
+                     type="number" value="1" min="1" max="50" required>
+            </div>
+          </div>
+
+          <hr class="form-divider">
+
+          <!-- Section 3: Catatan -->
+          <p style="font-size:0.72rem;font-weight:700;text-transform:uppercase;letter-spacing:0.12em;color:var(--grey-dim);margin-bottom:16px;">03 — Catatan Tambahan</p>
+
+          <div class="form-group">
+            <label class="form-label" for="catatan">Catatan (opsional)</label>
+            <textarea class="form-textarea" id="catatan" name="catatan"
+                      placeholder="Kebutuhan khusus, permintaan tambahan, dll."></textarea>
+          </div>
+
+          <hr class="form-divider">
+
+          <!-- Syarat & Ketentuan -->
+          <div style="display:flex;align-items:flex-start;gap:12px;margin-bottom:28px;">
+            <input type="checkbox" id="setuju" required
+                   style="margin-top:3px;width:16px;height:16px;accent-color:var(--cyan);flex-shrink:0;">
+            <label for="setuju" style="font-size:0.83rem;color:var(--grey);line-height:1.6;">
+              Saya menyetujui
+              <a href="#" style="color:var(--cyan);">Syarat & Ketentuan</a> dan
+              <a href="#" style="color:var(--cyan);">Kebijakan Privasi</a>
+              yang berlaku. Data saya akan digunakan sesuai keperluan administrasi kunjungan wisata.
+            </label>
+          </div>
+
+          <button type="submit" class="btn btn-primary form-submit-btn">
+            🎟 Lanjutkan ke Pembayaran →
+          </button>
+        </form>
+      </div>
+
+      <!-- ORDER SUMMARY -->
+      <aside class="order-summary">
+        <h3>Ringkasan Pesanan</h3>
+
+        <img class="order-dest-img"
+             src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=500&q=80"
+             alt="Destinasi">
+
+        <div class="order-line">
+          <span class="lbl">Destinasi</span>
+          <span class="val" id="sumDestinasi">Pantai Panjang</span>
+        </div>
+        <div class="order-line">
+          <span class="lbl">Tanggal Kunjungan</span>
+          <span class="val" id="sumTanggal">— pilih tanggal</span>
+        </div>
+        <div class="order-line">
+          <span class="lbl">Jenis Tiket</span>
+          <span class="val" id="sumJenis">Dewasa</span>
+        </div>
+        <div class="order-line">
+          <span class="lbl">Jumlah</span>
+          <span class="val" id="sumJumlah">1 tiket</span>
+        </div>
+        <div class="order-line">
+          <span class="lbl">Harga Satuan</span>
+          <span class="val" id="hargaSatuan">Rp 25.000</span>
+        </div>
+
+        <div class="order-total">
+          <span class="lbl">Total Pembayaran</span>
+          <span class="val" id="totalHarga">Rp 25.000</span>
+        </div>
+
+        <div style="margin-top:20px;padding:14px;background:rgba(79,168,210,0.08);border-radius:10px;border:1px solid var(--cyan-border);">
+          <p style="font-size:0.78rem;color:var(--grey);line-height:1.6;">
+            💡 <strong style="color:var(--white);">Tip:</strong> E-Ticket akan dikirim ke email Anda.
+            Tunjukkan QR Code saat memasuki area wisata.
+          </p>
+        </div>
+
+        <div style="margin-top:16px;padding:14px;background:var(--glass-bg);border-radius:10px;border:1px solid var(--glass-border);">
+          <p style="font-size:0.75rem;color:var(--grey-dim);line-height:1.6;">
+            Pembatalan tiket dapat dilakukan maksimal 24 jam sebelum tanggal kunjungan.
+            Refund 80% dari total pembayaran.
+          </p>
+        </div>
+      </aside>
+
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-bottom">
+      <p>© 2025 Dinas Pariwisata Provinsi Bengkulu</p>
+      <a href="index.html" class="btn btn-ghost" style="font-size:0.82rem;">← Kembali ke Beranda</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+// Set min date to today
+document.getElementById('tanggal_kunjungan').min = new Date().toISOString().split('T')[0];
+
+// Update order summary dynamically
+document.getElementById('destinasi_id').addEventListener('change', function() {
+  const text = this.options[this.selectedIndex].text.split(' — ')[0];
+  document.getElementById('sumDestinasi').textContent = text || '—';
+});
+document.getElementById('tanggal_kunjungan').addEventListener('change', function() {
+  document.getElementById('sumTanggal').textContent = this.value
+    ? new Date(this.value).toLocaleDateString('id-ID', {day:'numeric',month:'long',year:'numeric'})
+    : '— pilih tanggal';
+});
+document.getElementById('tiket_jenis').addEventListener('change', function() {
+  document.getElementById('sumJenis').textContent = this.value.split(' — ')[0];
+});
+document.getElementById('jumlah_tiket').addEventListener('input', function() {
+  document.getElementById('sumJumlah').textContent = this.value + ' tiket';
+});
+</script>
+
+</body>
+</html>
